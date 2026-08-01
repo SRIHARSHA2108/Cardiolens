@@ -1,0 +1,7 @@
+Django==4.2.30
+# Training extras to install when the labeled dataset arrives:
+# numpy>=1.24
+# scipy>=1.10
+# scikit-learn>=1.3
+# tensorflow>=2.15
+# wfdb>=4.1

@@ -1,0 +1,187 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI-assisted ECG rhythm analysis prototype for patients and clinicians">
+  <title>CardioLens — ECG intelligence, made clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'analysis/app.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CardioLens home">
+      <span class="brand-mark"><i></i></span><span>Cardio<span>Lens</span></span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a class="active" href="#overview">Overview</a>
+      <a href="#analysis">New analysis</a>
+      <a href="#learn">Learn</a>
+    </nav>
+    <div class="top-actions">
+      <time class="live-clock" id="liveClock" aria-label="Current local date and time">
+        <strong>--:--:--</strong>
+        <small>Loading date</small>
+      </time>
+      <button class="icon-btn" type="button" aria-label="Notifications">●</button>
+      <div class="avatar">DR</div>
+      <div class="identity"><strong>Dr. Riya</strong><small>Cardiology</small></div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero" id="overview">
+      <div>
+        <p class="eyebrow">AI-assisted cardiac intelligence</p>
+        <h1>See the rhythm.<br><em>Understand the risk.</em></h1>
+        <p class="hero-copy">Turn an ECG signal into a clear, reviewable picture—built for clinical decisions and patient conversations.</p>
+      </div>
+      <div class="view-switch" role="group" aria-label="Choose audience view">
+        <button class="selected" data-view="doctor">Clinician view</button>
+        <button data-view="patient">Patient view</button>
+      </div>
+    </section>
+
+    <section class="alert" role="note">
+      <span class="alert-icon">＋</span>
+      <div><strong>Clinical decision-support prototype</strong><p>This tool does not diagnose disease or replace a qualified clinician. If there is chest pain, fainting, severe breathlessness, or another emergency, seek urgent medical care.</p></div>
+      <button type="button" aria-label="Dismiss notice">×</button>
+    </section>
+
+    <section class="workspace">
+      <div class="panel ecg-card" id="analysis">
+        <div class="panel-head">
+          <div>
+            <p class="kicker">LATEST RECORDING</p>
+            <h2>12-lead resting ECG</h2>
+            <p class="muted">Today, 09:42 · 10 sec · 500 Hz</p>
+          </div>
+          <span class="status"><i></i> Signal quality: Good</span>
+        </div>
+        <div class="lead-label"><strong>II</strong><span>10 mm/mV</span></div>
+        <div class="ecg-wrap">
+          <canvas id="ecgCanvas" aria-label="Animated Lead II ECG waveform"></canvas>
+          <div class="playhead"></div>
+        </div>
+        <div class="metrics">
+          <div><span>Heart rate</span><strong>74 <small>bpm</small></strong></div>
+          <div><span>PR interval</span><strong>164 <small>ms</small></strong></div>
+          <div><span>QRS duration</span><strong>88 <small>ms</small></strong></div>
+          <div><span>QTc</span><strong>418 <small>ms</small></strong></div>
+        </div>
+      </div>
+
+      <aside class="panel finding-card">
+        <div class="finding-top"><p class="kicker">AI FINDING</p><span>92% confidence</span></div>
+        <div class="rhythm-icon">⌁</div>
+        <h2 data-clinician="Sinus rhythm" data-patient="Regular heart rhythm">Sinus rhythm</h2>
+        <p class="plain-result" data-clinician="No sustained arrhythmia detected in this recording." data-patient="Your heartbeat looks regular in this recording. No ongoing abnormal rhythm was found.">No sustained arrhythmia detected in this recording.</p>
+        <div class="risk-row"><span>Early cardiac risk</span><strong>Low</strong></div>
+        <div class="risk-track"><i></i></div>
+        <div class="risk-scale"><span>Low</span><span>Moderate</span><span>High</span></div>
+        <div class="risk-factors">
+          <strong>Risk contributors</strong>
+          <ul id="riskFactors"><li><span>Current ECG pattern</span><b>Low</b></li></ul>
+          <p id="urgencyAdvice">Continue routine monitoring and follow the clinician's advice.</p>
+        </div>
+        <button class="primary" id="openAnalysis" type="button">Analyze a new ECG <span>→</span></button>
+        <button class="report-button" id="exportReport" type="button">Export clinical summary</button>
+        <div class="review-actions">
+          <span>Clinician review</span>
+          <button id="confirmFinding" disabled>✓ Confirm</button>
+          <button id="correctFinding" disabled>Correct</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="insights">
+      <article class="panel probability-card">
+        <div class="panel-title"><div><p class="kicker">RHYTHM CLASSIFICATION</p><h2>What the model considered</h2></div><button class="more">•••</button></div>
+        <div class="prob-list">
+          <div><label><span>Sinus rhythm</span><strong>72%</strong></label><i><b style="width:72%"></b></i></div>
+          <div><label><span>Atrial fibrillation</span><strong>13%</strong></label><i><b style="width:13%"></b></i></div>
+          <div><label><span>Premature ventricular beats</span><strong>9%</strong></label><i><b style="width:9%"></b></i></div>
+          <div><label><span>Other rhythm</span><strong>6%</strong></label><i><b style="width:6%"></b></i></div>
+        </div>
+      </article>
+
+      <article class="panel trend-card">
+        <div class="panel-title"><div><p class="kicker">7-DAY TREND</p><h2>Resting heart rate</h2></div><span class="trend-down">↓ 4 bpm</span></div>
+        <div class="trend-value">72 <small>bpm average</small></div>
+        <canvas id="trendCanvas" aria-label="Seven day resting heart rate line chart"></canvas>
+        <div class="days"><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span></div>
+      </article>
+    </section>
+
+    <section class="understand panel" id="learn">
+      <div><p class="kicker">UNDERSTAND YOUR ECG</p><h2>From electrical signal to clear next steps</h2></div>
+      <div class="steps">
+        <div><span>01</span><strong>Signal check</strong><p>We inspect noise, lead quality, and recording completeness.</p></div>
+        <div><span>02</span><strong>Rhythm review</strong><p>Beat timing and ECG shapes are compared across rhythm classes.</p></div>
+        <div><span>03</span><strong>Risk context</strong><p>Signal findings are combined with supplied clinical factors.</p></div>
+        <div><span>04</span><strong>Human decision</strong><p>A clinician reviews the trace, confidence, and patient history.</p></div>
+      </div>
+    </section>
+
+    <section class="pipeline-note panel">
+      <div><p class="kicker">MODEL READINESS</p><h2>Validation comes before deployment</h2></div>
+      <p>The current build runs signal preprocessing and an explainable rule baseline. CNN/LSTM claims, precision, recall, F1, sensitivity, specificity and confusion matrices remain locked until the labeled dataset is trained against a patient-separated test set.</p>
+      <span class="baseline-badge">Baseline · not clinically validated</span>
+    </section>
+  </main>
+
+  <dialog id="analysisDialog">
+    <form id="analysisForm" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="dialog-head"><div><p class="kicker">NEW ANALYSIS</p><h2>Upload an ECG signal</h2></div><button type="button" id="closeDialog">×</button></div>
+      <p class="muted">CSV, TXT, or DAT · Maximum 5 MB. Your dataset adapter will be connected here.</p>
+      <label class="drop-zone">
+        <input name="ecg_file" type="file" accept=".csv,.txt,.dat" required>
+        <span class="upload-icon">↥</span><strong>Choose an ECG file</strong><small>or drop it here</small>
+      </label>
+      <div class="form-grid">
+        <label>Patient age<input name="age" type="number" min="1" max="110" value="52" required></label>
+        <label>Systolic blood pressure<input name="systolic_bp" type="number" min="60" max="260" placeholder="e.g. 128"></label>
+        <label>7-day HRV change (%)<input name="hrv_change" type="number" min="-100" max="100" value="0"></label>
+        <label>Signal sampling rate<input type="text" value="Auto / 360 Hz fallback" disabled></label>
+      </div>
+      <fieldset class="risk-inputs"><legend>Health context</legend>
+        <label><input name="prior_history" type="checkbox"> Prior cardiac history</label>
+        <label><input name="diabetes" type="checkbox"> Diabetes</label>
+        <label><input name="smoker" type="checkbox"> Current smoker</label>
+        <label><input name="family_history" type="checkbox"> Family cardiac history</label>
+      </fieldset>
+      <fieldset class="risk-inputs warning-inputs"><legend>Warning symptoms now</legend>
+        <label><input name="chest_pain" type="checkbox"> Chest pain</label>
+        <label><input name="fainting" type="checkbox"> Fainting</label>
+        <label><input name="breathlessness" type="checkbox"> Severe breathlessness</label>
+      </fieldset>
+      <div id="formMessage" role="status"></div>
+      <button class="primary submit" type="submit">Run prototype analysis <span>→</span></button>
+    </form>
+  </dialog>
+  <dialog id="feedbackDialog">
+    <form id="feedbackForm">
+      {% csrf_token %}
+      <div class="dialog-head"><div><p class="kicker">ACTIVE LEARNING</p><h2>Correct the model finding</h2></div><button type="button" id="closeFeedback">×</button></div>
+      <label class="feedback-label">Correct rhythm label
+        <select name="corrected_label" required>
+          <option value="">Select rhythm</option>
+          <option>Normal sinus rhythm</option><option>Atrial fibrillation</option>
+          <option>PVC</option><option>Tachycardia</option><option>Bradycardia</option><option>Other</option>
+        </select>
+      </label>
+      <label class="feedback-label">Clinical note<textarea name="notes" rows="3" placeholder="Optional review note"></textarea></label>
+      <div id="feedbackMessage" role="status"></div>
+      <button class="primary submit" type="submit">Save correction <span>→</span></button>
+    </form>
+  </dialog>
+
+  <footer><span>CardioLens research prototype · Not for clinical use</span><span>Privacy · Model notes · v0.1</span></footer>
+  <script src="{% static 'analysis/app.js' %}"></script>
+</body>
+</html>
